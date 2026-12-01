@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ coop.coop }} Dashboard{% endblock %}
+{% block content %}
+<h1>{{ coop.coop }} Dashboard</h1>
+<div id="offline"></div>
+<h2>Cooperative node status</h2>
+<div class="grid three" id="nodes"></div>
+
+<div class="section-head"><h2>My products</h2><button class="btn" id="add">＋ Add product</button></div>
+<div class="table-wrap card flush">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price/kg</th><th>Stock</th><th>Version</th><th>Updated</th><th>Actions</th></tr></thead>
+    <tbody id="products"></tbody>
+  </table>
+</div>
+
+<h2>Incoming reservations</h2>
+<div class="table-wrap card flush">
+  <table>
+    <thead><tr><th>Reference</th><th>Buyer</th><th>Contact</th><th>Product</th><th>Qty</th><th>Total</th><th>Pickup</th><th>Entered via</th><th>Status</th></tr></thead>
+    <tbody id="reservations"></tbody>
+  </table>
+</div>
+
+<dialog id="editor">
+  <form id="editorForm">
+    <h2 id="editorTitle">Product</h2>
+    <div id="editorError"></div>
+    <label>Name <input name="name" required minlength="2" maxlength="60"></label>
+    <label>Category <select name="category">{% for c in CATEGORIES %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Price per kg (PHP) <input name="price" type="number" required min="0.01" step="0.01"></label>
+    <label>Stock (kg) <input name="stock" type="number" required min="0" step="0.01"></label>
+    <div class="actions">
+      <button type="button" class="btn outline" id="cancel">Cancel</button>
+      <button class="btn" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

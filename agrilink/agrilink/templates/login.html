@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cooperative Login{% endblock %}
+{% block content %}
+<div class="narrow card">
+  <h1>Cooperative Login</h1>
+  <form method="post" action="/login">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" required value="{{ username or '' }}" autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn block">Log in</button>
+  </form>
+  <p class="muted">Demo accounts: <code>coop_a</code>, <code>coop_b</code>, <code>coop_c</code>. Password: <code>coop123</code></p>
+</div>
+{% endblock %}

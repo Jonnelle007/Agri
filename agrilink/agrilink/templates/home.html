@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Fresh produce from three farmer cooperatives</h1>
+    <p>Search shared listings and reserve by the kilogram. Each cooperative keeps control of its own stock.</p>
+    <a class="btn light" href="#produce">Search produce</a>
+  </div>
+</section>
+
+<section id="produce">
+  <h2>Search Produce</h2>
+  <div class="filters card">
+    <label>Product name <input id="q" type="search" placeholder="e.g. tomato"></label>
+    <label>Category
+      <select id="category"><option value="">All categories</option>
+        {% for c in CATEGORIES %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Cooperative
+      <select id="coopFilter"><option value="">All cooperatives</option>
+        {% for id, n in NODES.items() %}<option value="{{ id }}">{{ n.coop }}</option>{% endfor %}</select></label>
+    <button class="btn outline" id="clear">Clear</button>
+  </div>
+  <p class="muted" id="summary">Loading listings…</p>
+  <div class="grid products" id="products"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}"></script>{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Node Status{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>Node Status Dashboard</h1>
+  <button class="btn" id="syncAll">Synchronize Nodes</button>
+</div>
+<p class="muted">Live Node Monitoring: refreshes every 2 seconds. <span id="updated"></span></p>
+<h2>Nodes, failure and recovery simulation</h2>
+<div class="grid three" id="nodes"></div>
+
+<h2>Replica comparison (each node's own database)</h2>
+<p class="muted">The owner's cell is labeled; other cells are read-only replicas. Red cells are behind the owner.</p>
+<div class="table-wrap card flush">
+  <table><thead><tr><th>Product</th><th>Node 1 DB</th><th>Node 2 DB</th><th>Node 3 DB</th></tr></thead><tbody id="replicas"></tbody></table>
+</div>
+
+<h2>Overselling test</h2>
+<form class="filters card" id="oversell">
+  <label>Product <select name="product_id" id="testProduct"></select></label>
+  <label>Quantity each (kg) <input name="quantity" type="number" min="0.1" step="0.01" value="5" required></label>
+  <button class="btn">Send 2 simultaneous reservations</button>
+</form>
+<p class="muted">These are real reservations and reduce stock.</p>
+<div id="oversellResult"></div>
+
+<h2>Heartbeat Status (TCP PING / PONG)</h2>
+<div class="grid two">
+  <div class="table-wrap card flush"><table>
+    <thead><tr><th>Observer</th><th>Peer</th><th>Peer status</th><th>Missed</th><th>Last PONG</th></tr></thead><tbody id="peers"></tbody></table></div>
+  <div class="table-wrap card flush scroll"><table>
+    <thead><tr><th>Time</th><th>PING</th><th>Result</th><th>ms</th></tr></thead><tbody id="beats"></tbody></table></div>
+</div>
+
+<h2>DNS Records in Use <span class="badge warn">SIMULATED</span></h2>
+<p class="muted" id="dnsNote"></p>
+<div class="table-wrap card flush">
+  <table><thead><tr><th>Name</th><th>Type</th><th>Address (simulated)</th><th>TTL</th><th>In pool</th></tr></thead><tbody id="dns"></tbody></table>
+</div>
+
+<div class="section-head"><h2>Event Logs</h2>
+  <label class="inline">Show <select id="eventFilter">
+    <option value="">All events</option><option value="important">Hide heartbeat misses</option>
+    <option value="HEARTBEAT">Heartbeat misses only</option></select></label></div>
+<div class="table-wrap card flush scroll">
+  <table><thead><tr><th>Time</th><th>Logged by</th><th>Type</th><th>Message</th></tr></thead><tbody id="events"></tbody></table>
+</div>
+
+<h2>Synchronization Logs</h2>
+<div class="table-wrap card flush scroll">
+  <table><thead><tr><th>Time</th><th>Logged by</th><th>Direction</th><th>Peer</th><th>Product</th><th>Version</th><th>Result</th><th>Detail</th></tr></thead><tbody id="syncs"></tbody></table>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/status.js') }}"></script>{% endblock %}

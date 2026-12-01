@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Reserve {{ product.name }}{% endblock %}
+{% block content %}
+<p><a href="/#produce">Back to listings</a></p>
+<div class="grid two">
+  <section class="card" id="details" data-id="{{ product.product_id }}">
+    <h1>{{ product.name }}</h1>
+    <dl>
+      <dt>Category</dt><dd>{{ product.category }}</dd>
+      <dt>Cooperative owner</dt><dd>{{ product.coop }} (Node {{ product.owner_node }})</dd>
+      <dt>Price per kilogram</dt><dd id="price"></dd>
+      <dt>Available stock</dt><dd id="stock"></dd>
+      <dt>Owner node status</dt><dd id="nodeStatus"></dd>
+      <dt>Record version</dt><dd id="version"></dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Reservation form</h2>
+    <div id="result" aria-live="polite"></div>
+    <form id="reserveForm" data-request-id="{{ request_id }}">
+      <label>Buyer name <input name="buyer_name" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label>Contact number <input name="contact" required maxlength="20" placeholder="0917 123 4567" autocomplete="tel"></label>
+      <label>Quantity in kilograms <input name="quantity" type="number" required min="0.1" step="0.01"></label>
+      <label>Pickup date <input name="pickup_date" type="date" required min="{{ today }}" value="{{ today }}"></label>
+      <p class="total">Estimated total: <strong id="total">PHP 0.00</strong></p>
+      <button class="btn block" id="confirm">Confirm Reservation</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reserve.js') }}"></script>{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Reservations{% endblock %}
+{% block content %}
+<h1>My Reservations</h1>
+<p class="muted">Demo note: buyers have no accounts, so this page lists every reservation in the prototype.</p>
+<div class="filters card">
+  <label>Search <input id="q" type="search" placeholder="Reference, buyer, contact or product"></label>
+  <label>Cooperative
+    <select id="coopFilter"><option value="">All cooperatives</option>
+      {% for id, n in NODES.items() %}<option value="{{ id }}">{{ n.coop }}</option>{% endfor %}</select></label>
+  <label>Pickup date <input id="pickup" type="date"></label>
+  <button class="btn outline" id="clear">Clear</button>
+</div>
+<div id="offline"></div>
+<p class="muted" id="summary">Loading…</p>
+<div class="table-wrap card flush">
+  <table>
+    <thead><tr><th>Reference</th><th>Buyer</th><th>Contact</th><th>Product</th><th>Cooperative</th>
+      <th>Quantity</th><th>Total price</th><th>Pickup date</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reservations.js') }}"></script>{% endblock %}
